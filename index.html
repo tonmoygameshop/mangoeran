@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script src='//libtl.com/sdk.js' data-zone='9787452' data-sdk='show_9787452'></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mango Eran</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background: radial-gradient(circle at top, #ff8c00, #ff7300, #ff5a00);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 140, 0, 0.2) 0%, transparent 40%);
+      z-index: -1;
+    }
+    
+    h2, h3 {
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hidden {
+      display: none;
+    }
+
+    /* Container */
+    .container {
+      flex: 1;
+      padding: 20px 15px;
+      animation: fadeIn 0.6s ease;
+      perspective: 1000px;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Card / Box */
+    .box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: 
+        0 12px 30px rgba(255, 102, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 10px 20px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+      );
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+      z-index: 0;
+    }
+    
+    .box:hover {
+      transform: translateY(-8px) rotateX(5deg) scale(1.02);
+      box-shadow: 
+        0 20px 40px rgba(255, 102, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .box:hover::before {
+      transform: rotate(45deg) translate(20%, 20%);
+    }
+
+    /* 3D Mango Image */
+    .mango-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid transparent;
+      background: linear-gradient(45deg, #ffd700, #ff8c00, #ff4500);
+      background-origin: border-box;
+      background-clip: content-box, border-box;
+      box-shadow: 
+        0 0 25px rgba(255, 215, 0, 0.7),
+        0 10px 15px rgba(0, 0, 0, 0.2),
+        inset 0 2px 5px rgba(255, 255, 255, 0.3);
+      animation: pulse 2s infinite, rotate 20s linear infinite;
+      transform-style: preserve-3d;
+      position: relative;
+      z-index: 1;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    
+    @keyframes rotate {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    /* Balance Box */
+    .balance-box {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 
+        0 0 12px rgba(255, 215, 0, 0.9),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3D Buttons */
+    .btn {
+      background: linear-gradient(145deg, #ff9900, #ff6600, #ff3300);
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 2px 5px rgba(255, 255, 255, 0.4),
+        0 5px 15px rgba(255, 140, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transform: translateZ(0);
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      transition: all 0.6s ease;
+    }
+    
+    .btn:hover {
+      transform: scale(1.08) translateY(-3px);
+      background: linear-gradient(145deg, #ffcc00, #ff9900, #ff6600);
+      box-shadow: 
+        0 12px 25px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(255, 179, 71, 0.8),
+        inset 0 2px 5px rgba(255, 255, 255, 0.4);
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    /* Inputs */
+    input, select {
+      width: 92%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 16px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      box-shadow: 
+        inset 0 3px 8px rgba(0, 0, 0, 0.3),
+        0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    input:focus, select:focus {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 
+        inset 0 3px 8px rgba(0, 0, 0, 0.3),
+        0 0 15px rgba(255, 140, 0, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    input::placeholder {
+      color: #eee;
+    }
+
+    /* 3D Navigation */
+    .nav {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      padding: 16px 0;
+      box-shadow: 
+        0 -5px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      transform-style: preserve-3d;
+      z-index: 10;
+    }
+    
+    .nav button {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+    }
+    
+    .nav button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.1);
+      transform: translateZ(-1px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .nav button:hover {
+      transform: scale(1.2) translateY(-5px);
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    }
+    
+    .nav button:hover::before {
+      opacity: 1;
+      transform: translateZ(-1px) scale(1.2);
+    }
+    
+    .active-tab {
+      color: #ffd700;
+      text-shadow: 0 0 15px #ffdb58;
+      transform: translateY(-5px);
+    }
+    
+    .active-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd700;
+      box-shadow: 0 0 10px #ffd700;
+    }
+
+    /* Special 3D Effects for Mango Page */
+    #mango .box {
+      background: linear-gradient(145deg, rgba(255, 140, 0, 0.15), rgba(255, 102, 0, 0.1));
+      box-shadow: 
+        0 15px 35px rgba(255, 102, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 10px 20px rgba(0, 0, 0, 0.2);
+      transform: rotateX(5deg);
+    }
+    
+    #mango .box:hover {
+      transform: translateY(-8px) rotateX(8deg) scale(1.03);
+    }
+    
+    /* Withdrawal Page Enhancements */
+    #withdraw .box {
+      transform: rotateX(-5deg);
+    }
+    
+    #withdraw .box:hover {
+      transform: translateY(-8px) rotateX(-3deg) scale(1.02);
+    }
+    
+    /* Floating Particles for 3D Effect */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Home Page -->
+  <div class="container" id="home">
+    <div class="box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg" class="mango-img" alt="Mango">
+      <h2>Welcome to Mango House</h2>
+    </div>
+    <div class="box">
+      <p class="balance-box">Balance: <span id="balance">00.00</span> ৳</p>
+    </div>
+    <div class="box">
+      <h3>Joined Telegram Channel</h3>
+      <button class="btn" onclick="joinChannel()">Join & Get 10৳</button>
+    </div>
+    <div class="box">
+      <h3>Referral System</h3>
+      <button class="btn" onclick="shareReferral()">Share & Earn</button>
+    </div>
+  </div>
+
+  <!-- Mango Page -->
+  <div class="container hidden" id="mango">
+    <div class="box" style="aspect-ratio:4/6;">
+      <h2>Start Earnings</h2>
+      <p>You will get <b>0.10৳</b> per Ad</p>
+      <button class="btn" onclick="watchAd()">ERAN</button>
+      <p style="margin-top:12px;">Earn by watching 15s Ads. Click ERAN to start.</p>
+    </div>
+  </div>
+
+  <!-- Withdrawal Page -->
+  <div class="container hidden" id="withdraw">
+    <div class="box">
+      <h3>Withdraw Your Earnings</h3>
+      <p>Minimum 500৳ required</p>
+      <p>Withdraw limit: 500 - 10000৳</p>
+    </div>
+    <div class="box">
+      <h4>Select Method</h4>
+      <select id="method" onchange="toggleMethod()">
+        <option value="">-- Select --</option>
+        <option value="bkash">Bkash</option>
+        <option value="nagad">Nagad</option>
+        <option value="upay">Upay</option>
+        <option value="rocket">Rocket</option>
+        <option value="bank">Bank</option>
+        <option value="paypal">PayPal</option>
+        <option value="payoneer">Payoneer</option>
+        <option value="binance">Binance</option>
+        <option value="tonkeeper">Tonkeeper</option>
+      </select>
+      <div id="details"></div>
+      <input type="number" id="amount" placeholder="Enter Amount (min 500)">
+      <button class="btn" onclick="requestWithdraw()">Request Payment</button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <button onclick="showPage('home', this)" class="active-tab"><i class="fa-solid fa-house"></i></button>
+    <button onclick="showPage('mango', this)"><i class="fa-solid fa-coins"></i></button>
+    <button onclick="showPage('withdraw', this)"><i class="fa-solid fa-wallet"></i></button>
+  </div>
+
+  <script>
+    // Create floating particles for 3D effect
+    function createParticles() {
+      const colors = ['rgba(255,215,0,0.3)', 'rgba(255,140,0,0.3)', 'rgba(255,100,0,0.3)'];
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 20 + 5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const duration = Math.random() * 15 + 10;
+        
+        // Apply styles
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.background = color;
+        particle.style.top = `${posY}%`;
+        particle.style.left = `${posX}%`;
+        particle.style.animation = `float ${duration}s infinite ease-in-out`;
+        particle.style.opacity = Math.random() * 0.5 + 0.1;
+        
+        // Add to body
+        document.body.appendChild(particle);
+      }
+    }
+    
+    // Add floating animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        25% { transform: translate(10px, -15px) rotate(5deg) scale(1.05); }
+        50% { transform: translate(-5px, -10px) rotate(-3deg) scale(0.95); }
+        75% { transform: translate(-10px, 5px) rotate(2deg) scale(1.02); }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    // Initialize particles
+    createParticles();
+
+    // LocalStorage
+    let balance = parseFloat(localStorage.getItem("balance")) || 0;
+    document.getElementById("balance").innerText = balance.toFixed(2);
+
+    function updateBalance(amount){
+      balance += amount;
+      localStorage.setItem("balance", balance);
+      document.getElementById("balance").innerText = balance.toFixed(2);
+    }
+
+    // Page Switching
+    function showPage(page, btn){
+      document.querySelectorAll(".container").forEach(c=>c.classList.add("hidden"));
+      document.getElementById(page).classList.remove("hidden");
+      document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active-tab"));
+      btn.classList.add("active-tab");
+    }
+
+    // Join Channel Bonus
+    let joined = localStorage.getItem("joined") || false;
+    function joinChannel(){
+      if(!joined){
+        updateBalance(10.00);
+        joined = true;
+        localStorage.setItem("joined", true);
+        window.open("https://t.me/viralpaybdsupport","_blank");
+      } else {
+        alert("Bonus already claimed!");
+      }
+    }
+
+    // Referral Share
+    function shareReferral(){
+      let link = "https://t.me/mangoeran10_bot";
+      navigator.clipboard.writeText(link);
+      alert("Referral link copied:\n" + link);
+    }
+
+    // Ad Code
+    let watchedAdsCount = 0;
+    let earnedPoints = 0;
+    function watchAd() {
+      if (typeof show_9787452 === 'function') {
+        show_9787452().then(() => {
+          watchedAdsCount++;
+          earnedPoints += 0.50;
+          updateBalance(0.10);
+        });
+      } else {
+        watchedAdsCount++;
+        earnedPoints += 0.50;
+        updateBalance(0.10);
+        alert("Ad Watched! You earned 0.10৳");
+      }
+    }
+
+    // Withdraw
+    function toggleMethod(){
+      let method=document.getElementById("method").value;
+      let details=document.getElementById("details");
+      details.innerHTML="";
+      if(["bkash","nagad","upay","rocket"].includes(method)){
+        details.innerHTML='<input type="text" id="account" placeholder="Enter Mobile Number">';
+      } else if(method){
+        details.innerHTML='<input type="text" id="account" placeholder="Enter Wallet Address">';
+      }
+    }
+    function requestWithdraw(){
+      let amt=parseFloat(document.getElementById("amount").value);
+      if(isNaN(amt)||amt<500){alert("Minimum 500৳ required");return;}
+      if(amt>balance){alert("Insufficient balance!");return;}
+      balance-=amt;
+      localStorage.setItem("balance", balance);
+      document.getElementById("balance").innerText=balance.toFixed(2);
+      alert("✅ Thank you! Your payment request has been sent.\nYou will receive it within 12 hours.");
+    }
+  </script>
+</body>
+</html>
